@@ -380,7 +380,7 @@ def home() -> str:
     <div class="hero__text">
       <span class="open">Open to support &amp; customer engineer roles · Canada · remote</span>
       <h1 data-decrypt>Support &amp; customer engineer<span class="dim">, fixing what breaks.</span></h1>
-      <p>For teams running AI and data platforms. Two years supporting enterprise customers on Anthropic Claude and OpenAI, and working demos you can try in under a minute.</p>
+      <p>For teams running AI and data platforms. Two years supporting enterprise customers on AI platforms, and working demos you can try in under a minute.</p>
       <div class="hero__actions">
         <a class="btn btn--solid" href="#work">Try a demo {ARROW}</a>
         <a class="btn" href="#about">How I work</a>
@@ -404,9 +404,9 @@ def home() -> str:
       <p>I keep enterprise AI platforms working, <span class="dim">from the first ticket to the fix. I reproduce bugs with SQL and Python, trace API errors in Datadog, and hand engineering a test case they can act on.</span></p>
     </div>
     <div class="roles">
-      <div class="card" data-spotlight><div class="card__top"><strong>Boldr</strong><span class="status status--live">Current</span></div><span>Enterprise support · Anthropic Claude</span></div>
-      <div class="card" data-spotlight><strong>Accenture</strong><span>Platform support · OpenAI, financial services</span></div>
-      <div class="card" data-spotlight><strong>Apple</strong><span>Technical support</span></div>
+      <div class="card" data-spotlight><div class="card__top"><strong>Boldr</strong><span class="status status--live">Current</span></div><span>Enterprise support · AI platform</span></div>
+      <div class="card" data-spotlight><strong>Accenture</strong><span>Platform support · financial services</span></div>
+      <div class="card" data-spotlight><strong>Kelly Connect</strong><span>Technical support · remote</span></div>
       <div class="card" data-spotlight><strong>Chalo! FreshCo</strong><span>Grocery clerk, part-time · Calgary</span></div>
       <div class="card" data-spotlight><strong>Walmart</strong><span>General merchandise associate · Amherstburg</span></div>
     </div>
