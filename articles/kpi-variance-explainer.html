@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The model talks, the code counts: building a KPI agent a bank could trust · Harsh Keshruwala</title>
+<meta name="description" content="A LangGraph agent on Databricks that explains why a bank&#x27;s KPIs moved. The model handles the language, six governed SQL functions supply every number, and a check blocks any answer whose figures don&#x27;t match.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230A0A0A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2716%27 fill=%27%23F2F2F2%27 text-anchor=%27middle%27%3Ehk%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" data-bg aria-hidden="true"></div>
+<header class="wrap bar">
+  <nav class="bar__inner" aria-label="Main">
+    <a class="bar__mark" href="../index.html#top" aria-label="Harsh Keshruwala, home">hk.</a>
+    <div class="bar__links">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../notes.html" aria-current="page">Field notes</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <a class="btn btn--solid btn--small bar__cta" href="../docs/resume.pdf">Résumé</a>
+  </nav>
+</header>
+<main id="main" class="wrap article">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../notes.html">← Field notes</a><span aria-hidden="true">/</span><a href="../projects/kpi-variance-explainer.html">KPI Variance Explainer</a></nav>
+  <header class="article__head">
+    <p class="label">How it works · Dec 10, 2026 · 7 min read</p>
+    <h1>The model talks, the code counts: building a KPI agent a bank could trust</h1>
+    <p class="article__lead">A LangGraph agent on Databricks that explains why a bank&#x27;s KPIs moved. The model handles the language, six governed SQL functions supply every number, and a check blocks any answer whose figures don&#x27;t match.</p>
+    <ul class="tags"><li>Databricks</li><li>LangGraph</li><li>Unity Catalog</li><li>RAG</li><li>MLflow</li><li>Power BI</li></ul>
+    
+  </header>
+  <div class="article__art media" role="img" aria-label="Stone bars standing like a bar chart in the desert at golden hour, with a person standing nearby for scale."><video autoplay muted loop playsinline preload="metadata" poster="../assets/media/art/kpi-variance-explainer.png" data-loop><source src="../assets/media/art/kpi-variance-explainer.mp4" type="video/mp4"></video></div>
+  <div class="prose">
+<p><em>Northlake Bank is fictional. Every client, deal and figure in this post is synthetic.</em></p>
+<h2 id="the-idea-in-one-line">The idea in one line</h2>
+<p>Let the language model do the language work: read the question, pick the right analysis, write the explanation. Keep every number in governed code, and check the model's answer against that code before anyone reads it. I've started calling this <strong>the model talks, the code counts</strong>.</p>
+<h2 id="the-production-problem">The production problem</h2>
+<p>Every month, a bank's management asks the same kind of question. Why did Industrials revenue miss plan? Which clients earn less than our hurdle rate on the capital we give them? Did anything fail to reconcile?</p>
+<p>In most banks an analyst answers. They pull figures from the warehouse, the CRM and the finance ledger, line them up against plan, and write the commentary by hand. Dashboards show <em>what</em> moved. They rarely explain <em>why</em>, and they never suggest what to do about it. By the time the write-up has been reviewed, the next question has arrived.</p>
+<p>Three things make this hard to automate in production:</p>
+<ul><li><strong>The numbers have to be exactly right.</strong> A confident sentence with one wrong figure is worse than no answer. People act on it, and it damages trust in every number that follows.</li><li><strong>Definitions drift.</strong> "Revenue" in the SQL, in the Power BI measure and in the analyst's head are often three slightly different things.</li><li><strong>Every answer needs a trail.</strong> When someone questions a figure, you have to show exactly where it came from.</li></ul>
+<h2 id="what-ai-makes-possible-that-wasn-t-before">What AI makes possible that wasn't before</h2>
+<p>Before LLMs there were two ways to automate this, and both hit a wall. A dashboard answers the questions its designer anticipated, in the layout they chose. A rule-based chatbot answers questions phrased the way its intents expect. Neither can take <em>"Why did Industrials revenue miss plan in Q3?"</em>, work out that it needs a variance for one segment and one quarter plus the deals behind it, and write three readable sentences about the result.</p>
+<p>A language model can. The new capability is the combination:</p>
+<ul><li>It <strong>understands a loosely worded question</strong> and maps it to the right analysis and arguments.</li><li>It <strong>chains lookups on its own</strong>: the variance, then its drivers, then the deals that slipped, without anyone hard-coding that path.</li><li>It <strong>writes the commentary</strong> an analyst would have written, in seconds instead of days.</li><li>It <strong>retrieves by meaning</strong>, so "what counts as revenue?" finds the right glossary entry even when the wording differs.</li></ul>
+<p>What a model can't be trusted with is the arithmetic, or with carrying a figure correctly from a table into a sentence. So the design question was never "can the model explain a variance?" It was <strong>"how do I make it impossible for a wrong number to reach the reader?"</strong></p>
+<h2 id="how-it-works">How it works</h2>
+<ol><li>The question goes to a <strong>LangGraph agent</strong> running in a Hugging Face Space.</li><li>The agent chooses from <strong>six Unity Catalog SQL functions</strong>, such as <code>get_kpi</code>, <code>variance_drivers</code> and <code>pipeline_conversion</code>. It passes arguments, never SQL. The arguments are validated and bound as parameters.</li><li>For definitions, it uses <strong>RAG over the bank's glossary</strong> in Databricks Vector Search. The SQL functions, the Power BI measures and the agent all follow that one glossary.</li><li>A writer step drafts the answer from the tool results.</li><li>A <strong>number check</strong> compares every figure in the draft with the tool results.</li><li>If a figure doesn't match, the draft goes back with the mismatch. After two failed retries the commentary is withheld and the reader sees only the tool tables.</li></ol>
+<p>Under each answer, <strong>Show your work</strong> opens the tool calls, the SQL that ran, the definitions used and the result of the number check.</p>
+<p>Here's a real recorded run from Nov 25, 2026. Asked why Industrials missed plan in Q3, the agent made four governed tool calls and answered that the segment missed by $8.8M, mostly because two M&amp;A mandates slipped from August to November. M&amp;A Advisory accounts for 85% of the miss and Lending for 15%. The number check matched 15 of 15 figures, and the whole run took 25.9 seconds.</p>
+<p>Underneath the agent, a daily serverless Databricks job moves synthetic data from bronze to silver to gold Delta tables. Silver applies data-quality rules and quarantines bad rows. Gold is a star schema with a GL reconciliation control. When a break appears (in the demo, a $1.2M Severity 1 break in Transaction Banking), the agent cites the SOP for who owns it and how to escalate. A Power BI model sits on the same gold tables.</p>
+<h2 id="decisions-i-made-and-what-they-cost">Decisions I made, and what they cost</h2>
+<h3 id="1-the-model-never-writes-sql">1. The model never writes SQL</h3>
+<p>Text-to-SQL demos well and supports badly. When a customer reports a wrong number, I want to trace it to one function and one set of arguments, not to a query the model invented that morning. Governed functions give me that trace, and Unity Catalog permissions apply to them like any other object.</p>
+<p><strong>The cost:</strong> the agent can only answer what the six functions cover. A new kind of question means writing and reviewing a new function. For a bank, I think that's the right trade.</p>
+<h3 id="2-a-wrong-number-blocks-the-answer">2. A wrong number blocks the answer</h3>
+<p>The number check is a gate. Two retries, then the commentary is dropped and the reader gets the raw tables.</p>
+<p><strong>The cost:</strong> some answers arrive without the nice paragraph. A plain table that's right beats a fluent paragraph that's wrong.</p>
+<h3 id="3-one-glossary-for-the-agent-the-sql-and-power-bi">3. One glossary for the agent, the SQL and Power BI</h3>
+<p>If the agent's idea of "revenue" differs from the dashboard's, the two will disagree in front of an executive. So there is one glossary, and the SQL, the DAX measures and the RAG index all follow it.</p>
+<h3 id="4-test-against-figures-the-code-didn-t-produce">4. Test against figures the code didn't produce</h3>
+<p>If the expected answers come from the same SQL the agent uses, the eval only proves the code agrees with itself. So the data generator plants the stories (the slipped mandates, the under-hurdle clients, the reconciliation break) and writes down the expected figures independently. The SQL and the agent never see them.</p>
+<h3 id="5-show-the-work-by-default">5. Show the work by default</h3>
+<p>Every answer carries its tool calls, SQL, definitions and number-check result. That's what lets a reviewer trust it, and it's what a support engineer needs when someone asks "where did this come from?"</p>
+<h3 id="6-a-real-demo-on-a-small-budget">6. A real demo on a small budget</h3>
+<p>I wanted reviewers to use the live agent, not watch a video. It runs on Databricks Free Edition behind a Hugging Face Space. The public demo allows 5 questions per visit, 300 characters per question, and an hourly cap across all visitors. If Databricks is unavailable, the Space shows recorded answers to the suggested questions and labels them as recordings.</p>
+<h2 id="challenges-along-the-way">Challenges along the way</h2>
+<ul><li><strong>Groundedness came in below target.</strong> The LLM judge scored 86% against a 90% target. Both misses had the right numbers in the wrong sentence, for example a correct figure attached to the wrong cause. The number check can't catch that, because every figure does match a tool result. The judge did catch it, which is exactly why I kept both checks.</li><li><strong>The number check can't judge framing.</strong> It stops wrong figures, but not a model that states a cause too strongly. So the commentary is a draft for a person to review, and I say so in the README.</li><li><strong>Making synthetic data worth asking about.</strong> Random data gives boring answers. The generator had to plant realistic stories, such as deals slipping a quarter, clients below the hurdle with cross-sell whitespace, and a reconciliation break, so the agent had something real to explain.</li><li><strong>Credentials.</strong> The Space uses a personal access token kept in Space secrets. That's fine for a demo. A real rollout would use a service principal.</li><li><strong>A backend that sleeps.</strong> Free tiers go idle. Recorded answers and an honest "recorded run" label mean a reviewer never sees a blank page.</li></ul>
+<h2 id="how-i-know-it-works">How I know it works</h2>
+<p>Fifteen questions, with expected figures written by the data generator, scored in MLflow. Run of Nov 25, 2026:</p>
+<div class="table"><table><thead><tr><th>Metric</th><th>Target</th><th>Result</th></tr></thead><tbody><tr><td>Number accuracy</td><td>100%</td><td>100%</td></tr><tr><td>Tool selection</td><td>≥ 95%</td><td>100%</td></tr><tr><td>Groundedness (LLM judge)</td><td>≥ 90%</td><td>86%</td></tr><tr><td>Retrieval relevance (LLM judge)</td><td>≥ 85%</td><td>100%</td></tr><tr><td>Guardrails</td><td>2/2</td><td>2/2</td></tr></tbody></table></div>
+<h2 id="what-production-would-still-need">What production would still need</h2>
+<p>This is a prototype meant to hand to a bank's technology team, not a production system. Before real use it would need a service principal instead of a token, rate limiting and prompt-injection handling on the server, a human reviewer for commentary, and the eval set re-run on every change. The parts a bank would keep are the governed tools in Unity Catalog, one shared glossary, the data-quality and reconciliation controls in the pipeline, and an evaluation set anyone can re-run.</p>
+<h2 id="try-it">Try it</h2>
+<ul><li>Live demo: <a href="https://insights.inkandinfra.com" target="_blank" rel="noopener">insights.inkandinfra.com</a></li><li>Source, architecture and scorecard: <a href="https://github.com/hpk369/kpi-variance-explainer" target="_blank" rel="noopener">github.com/hpk369/kpi-variance-explainer</a></li></ul>
+<p>Questions to try:</p>
+<ul><li><em>Why did Industrials revenue miss plan in Q3?</em></li><li><em>Which clients are below the RAROC hurdle but have cross-sell whitespace?</em></li><li><em>Are there any reconciliation breaks?</em></li></ul>
+<p>The same principle on a low-code stack: <a href="northlake-deal-pricing-agent.html">How the Northlake Deal Pricing Agent works</a>, a loan-pricing agent that isn't allowed to approve anything.</p>
+  </div>
+  <div class="article__links"><a class="btn btn--demo" href="https://insights.inkandinfra.com" target="_blank" rel="noopener">Open the demo <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn" href="../projects/kpi-variance-explainer.html">Back to the project</a><a class="btn" href="https://github.com/hpk369/kpi-variance-explainer" target="_blank" rel="noopener"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Source on GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+</main>
+<footer class="wrap foot">
+  <span>Harsh Keshruwala · Windsor, Ontario</span>
+  <span>Orb and dither background ported from React Bits · <a href="../THIRD_PARTY_NOTICES.md">notices</a></span>
+</footer>
+<script src="../assets/js/dither.js" defer></script>
+<script src="../assets/js/orb.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

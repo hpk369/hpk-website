@@ -1,90 +1,46 @@
-# Personal Portfolio Website
+# hpk-website
 
-![GitHub last commit](https://img.shields.io/github/last-commit/hpk369/hpk-website)
-![GitHub](https://img.shields.io/github/license/hpk369/hpk-website)
-![GitHub stars](https://img.shields.io/github/stars/hpk369/hpk-website?style=social)
+Harsh Keshruwala's portfolio, served by GitHub Pages at [portfolio.inkandinfra.com](https://portfolio.inkandinfra.com).
 
-## Overview
+The site is a black-and-white design: dither background, a greyscale orb in the hero, glass top bar,
+and a bento grid of the four working demos. Colour appears only on status pills (green for live,
+amber for simulated) and on each project's film loop. Plain HTML, CSS and JavaScript, no build step
+needed to serve it.
 
-A modern, responsive portfolio website built with HTML, CSS, and JavaScript. This personal portfolio showcases my skills, projects, and professional experience with an elegant, creative design and smooth animations.
-- View Portfolio: [Click Here!](https://hpk369.github.io/hpk-website/)
+## Run it locally
 
-## Features
+Browsers block fonts on pages opened straight from disk, so serve the folder:
 
-- **Modern Design** - Clean, minimalist aesthetic with creative background elements
-- **Responsive Layout** - Fully responsive design that works on all devices
-- **Animated Elements** - Subtle animations and transitions for an engaging user experience
-- **Project Showcase** - Highlighted portfolio projects with descriptions and links
-- **Skills Section** - Organized display of technical skills and competencies
-- **Experience Timeline** - Professional experience displayed in an intuitive timeline format
-- **Contact Information** - Easy ways to get in touch and connect
-
-## Technologies Used
-
-- HTML5
-- CSS3 (with custom properties/variables)
-- JavaScript (ES6+)
-- No frameworks or libraries - built with pure vanilla code
-
-## Project Structure
-
-```
-hpk-website/
-├── index.html          # Main HTML file
-├── styles.css          # Styling
-├── script.js           # JavaScript functionality
-├── assets/             # Images, icons, and other assets
-│   └── images/
-└── README.md           # Project documentation
-```
-
-## Setup and Installation
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/hpk369/hpk-website.git
+python3 -m http.server 8080   # then open http://localhost:8080
 ```
 
-2. Navigate to the project directory:
+## Change content
+
+- Project text: `data/projects.json`
+- Field notes and "How it works" write-ups: `content/notes/*.md`
+
+After editing either, rebuild the pages:
+
 ```bash
-cd hpk-website
+python3 build.py   # rewrites index.html, notes.html, projects/*.html and articles/*.html
 ```
 
-3. Open `index.html` in your browser, or use a local server:
-```bash
-# Using Python
-python -m http.server
+Each note has a short header; `status: planned` lists it without a page, `draft` builds a page marked
+Draft, and `published` builds a normal page.
 
-# Using Node.js
-npx serve
-```
+## Folders
 
-## Customization
+| Path | What it holds |
+|---|---|
+| `assets/` | CSS, JS (dither, orb, site), fonts, project film loops and post images |
+| `projects/`, `articles/` | Built pages (don't edit by hand; run `build.py`) |
+| `tools/` | The film-art generator `build.py` uses for project art and alt text |
+| `docs/resume.pdf` | Résumé linked from the top bar |
+| `images/` | Media from the previous design, kept so old links still work |
 
-This portfolio template is designed to be easily customizable:
+The film-art generator is developed on the `preview/bw-redesign` branch of
+[hpk369/portfolio-ui](https://github.com/hpk369/portfolio-ui/tree/preview/bw-redesign), where a weekly
+task adds to it. Copy new art from there when you want it on the live site.
 
-1. **Personal Information** - Update your name, skills, and contact details in `index.html`
-2. **Projects** - Add or modify your projects in the projects section
-3. **Colors** - Change the color scheme by modifying the CSS variables in `styles.css`
-4. **Background** - Adjust the creative background elements in both CSS and JS
-5. **Content** - Modify any section to better highlight your unique experience and skills
-
-## Performance Optimization
-
-- Efficient CSS using custom properties
-- Optimized JavaScript with event throttling
-- Lazy-loaded content for faster initial load times
-- Minimalistic approach avoiding heavy frameworks
-
-## Browser Support
-
-- Chrome, Firefox, Safari, Edge (latest versions)
-- IE11+ (with some visual differences)
-
-## Contact
-
-Feel free to reach out if you have questions or suggestions:
-
-- GitHub: [@hpk369](https://github.com/hpk369)
-- Email: [keshruwalaharsh@gmail.com](mailto:keshruwalaharsh@gmail.com)
-- LinkedIn: [Harsh P Keshruwala](http://www.linkedin.com/in/hpk369)
+Third-party code and fonts: see `THIRD_PARTY_NOTICES.md`.

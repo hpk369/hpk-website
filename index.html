@@ -1,506 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harsh P Keshruwala | Enterprise AI Technical Support Specialist</title>
-    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsh Keshruwala · Support &amp; Customer Engineer</title>
+<meta name="description" content="Support and customer engineer for teams running AI and data platforms. Working demos you can try in under a minute.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230A0A0A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2716%27 fill=%27%23F2F2F2%27 text-anchor=%27middle%27%3Ehk%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-    <!-- Custom Cursor -->
-    <div class="cursor">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87c.48 0 .72-.58.38-.92L5.94 2.77a.5.5 0 0 0-.44.44Z" fill="#ffffff" stroke="#000000" stroke-width="0.5"/>
-        </svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" data-bg aria-hidden="true"></div>
+<header class="wrap bar">
+  <nav class="bar__inner" aria-label="Main">
+    <a class="bar__mark" href="#top" aria-label="Harsh Keshruwala, home">hk.</a>
+    <div class="bar__links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="notes.html">Field notes</a>
+      <a href="#contact">Contact</a>
     </div>
+    <a class="btn btn--solid btn--small bar__cta" href="docs/resume.pdf">Résumé</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="wrap hero" id="top">
+    <div class="hero__text">
+      <span class="open">Open to support &amp; customer engineer roles · Canada · remote</span>
+      <h1 data-decrypt>Support &amp; customer engineer<span class="dim">, fixing what breaks.</span></h1>
+      <p>For teams running AI and data platforms. Two years supporting enterprise customers on Anthropic Claude and OpenAI, and working demos you can try in under a minute.</p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="#work">Try a demo <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#about">How I work</a>
+      </div>
+    </div>
+    <div class="hero__orb"><div class="orb" data-orb aria-hidden="true"></div></div>
+  </section>
 
-    <!-- Animated Background -->
-    <div class="bg-gradient"></div>
-
-    <!-- Header & Navigation -->
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo">HPK</a>
-                <button class="mobile-menu-btn" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="nav-links">
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#projects" class="nav-link">Projects</a></li>
-                    <li><a href="#skills" class="nav-link">Skills</a></li>
-                    <li><a href="#education" class="nav-link">Education</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                    <li><a href="docs/resume.pdf" target="_blank" class="nav-link">Resume</a></li>
-                </ul>
-            </nav>
+  <section class="wrap section" id="work">
+    <div class="section__head">
+      <h2>Work you can try</h2>
+      <p class="label" style="margin:0">4 projects · each opens in under a minute</p>
+    </div>
+    <div class="bento">
+      <a class="tile tile--feature" href="projects/kpi-variance-explainer.html" data-spotlight>
+        <div class="tile__art media" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="assets/media/art/kpi-variance-explainer.png" data-loop><source src="assets/media/art/kpi-variance-explainer.mp4" type="video/mp4"></video></div>
+        <div class="tile__top"><span class="label">01 · Featured</span><span class="status status--live">Live</span></div>
+        <div class="tile__body">
+          <h3>KPI Variance Explainer</h3>
+          <p>LangGraph agent on Databricks that gets every figure from six governed Unity Catalog SQL functions and checks each number before it answers.</p>
+          <span class="stack">Databricks · LangGraph · Vector Search · MLflow</span>
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="grid">
-                <div class="hero-content">
-                    <h1 class="gradient-text glow">Harsh P Keshruwala</h1>
-                    <div class="hero-subtitle">Application Support Analyst</div>
-                    <p class="large-text">I'm passionate about keeping applications running smoothly through proactive monitoring, rapid incident resolution, and data-driven problem solving.</p>
-                    <div class="btn-group">
-                        <a href="#projects" class="btn btn-primary">View My Work</a>
-                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="images/profile_photo.jpg" alt="Profile Photo">
-                </div>
-            </div>
+      </a>
+      <a class="tile tile--feature" href="projects/northlake-deal-pricing-agent.html" data-spotlight>
+        <div class="tile__art media" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="assets/media/art/northlake-deal-pricing-agent.png" data-loop><source src="assets/media/art/northlake-deal-pricing-agent.mp4" type="video/mp4"></video></div>
+        <div class="tile__top"><span class="label">02 · Featured</span><span class="status status--live">Live</span></div>
+        <div class="tile__body">
+          <h3>Northlake Deal Pricing Agent</h3>
+          <p>Copilot Studio agent that prices loans through a Power Automate flow, cites the policy clause, and logs every request to Dataverse.</p>
+          <span class="stack">Copilot Studio · Power Automate · Dataverse · Python</span>
         </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="gradient-text-subtle glow-subtle">About Me</h2>
-            <div class="grid">
-                <div class="about-content">
-                    <p class="large-text">Hello! I'm a passionate application support professional focused on incident resolution, system monitoring, and keeping critical systems reliable.</p>
-                    <p>I specialize in application support and incident management, handling everything from individual user issues to company-wide system outages using tools like DataDog, Salesforce, SQL, and Python.</p>
-                    <p>My approach combines proactive monitoring with rapid troubleshooting to ensure critical business applications stay reliable and performant when organizations need them most.</p>
-                    <p>I'm passionate about the impact reliable systems have on business success, whether it's ensuring seamless transactions, protecting data integrity, or maintaining uptime during critical operations, I'm driven by environments where technical precision directly influences outcomes that matter.</p>
-                </div>
-                <div class="about-image">
-                    <img src="images/about_me.gif" alt="About Image">
-                </div>
-            </div>
+      </a>
+      <a class="tile tile--wide" href="projects/banking-transaction-platform.html" data-spotlight>
+        <div class="tile__art media" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="assets/media/art/banking-transaction-platform.png" data-loop><source src="assets/media/art/banking-transaction-platform.mp4" type="video/mp4"></video></div>
+        <div class="tile__top"><span class="label">03 · Project</span><span class="status status--sim">Simulated</span></div>
+        <div class="tile__body">
+          <h3>Banking Transaction Platform</h3>
+          <p>Kafka and Spark Structured Streaming pipeline that runs four fraud rules on every transaction and publishes alerts to a Kafka topic.</p>
+          <span class="stack">Apache Kafka · Spark Structured Streaming · Python · FastAPI</span>
         </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="gradient-text-subtle glow-subtle">Featured Projects</h2>
-            <p class="large-text">Here are some of my recent works.</p>
-            <div class="projects-grid">
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="images/northlake_insights.gif" alt="KPI Variance Explainer demo">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">KPI Variance Explainer</h3>
-                        <p class="project-desc">An AI agent that tells bank leaders why a KPI moved and where the opportunity is, built on Databricks for a fictional bank. Every number comes from governed Unity Catalog SQL functions (the model never writes SQL), definitions come from RAG over the bank&#39;s glossary, and each answer passes a number check against the tool results before it is shown. Evaluated in MLflow on 15 questions with planted answers; daily data-quality and reconciliation controls feed a Power BI executive dashboard.</p>
-                        <div class="project-tags">
-                            <span class="tag">Databricks</span>
-                            <span class="tag">Unity Catalog</span>
-                            <span class="tag">Vector Search</span>
-                            <span class="tag">LangGraph</span>
-                            <span class="tag">MLflow</span>
-                            <span class="tag">Power BI</span>
-                            <span class="tag">Python</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://insights.inkandinfra.com" class="project-link">Live Demo</a>
-                            <a href="https://github.com/hpk369/kpi-variance-explainer" class="project-link">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="images/northlake_deal_pricing.gif" alt="Northlake Deal Pricing Agent demo">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Northlake Deal Pricing Agent</h3>
-                        <p class="project-desc">A Microsoft Copilot Studio agent that prices corporate loans for a fictional bank. RAROC is calculated deterministically in a Power Automate flow, never by the language model; policy questions are answered with clause-level citations; deals below the hurdle or with policy exceptions go to a human approver; and every request is written to a Dataverse audit log. A Python reference model with pytest checks the pricing logic in CI.</p>
-                        <div class="project-tags">
-                            <span class="tag">Copilot Studio</span>
-                            <span class="tag">Power Automate</span>
-                            <span class="tag">Dataverse</span>
-                            <span class="tag">Approvals</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">pytest</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://deals.inkandinfra.com" class="project-link">Live Demo</a>
-                            <a href="https://github.com/hpk369/northlake-deal-pricing-agent" class="project-link">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="images/bank_project.gif" alt="Project 1">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Banking Transaction Processing Platform with Kafka & Spark Streaming</h3>
-                        <p class="project-desc">A distributed real-time banking platform processing 10,000+ transactions per second using Apache Kafka for event streaming and Apache Spark for distributed fraud detection. Implements modular architecture with three operational modes demonstrating evolution from file-based to production-ready streaming, achieving less than 100ms latency and 35% memory optimization through sliding window implementation.</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Apache Kafka</span>
-                            <span class="tag">Apache Spark</span>
-                            <span class="tag">PySpark</span>
-                            <span class="tag">JSON</span>
-                            <span class="tag">Parquet</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://hpk369.github.io/bank-platform/" class="project-link">Live Demo</a>
-                            <a href="https://github.com/hpk369/bank-platform/tree/Kafka-and-Spark-upgrade" class="project-link">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="images/movie_project.gif" alt="Project 1">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Movie Recommendation System using Hadoop</h3>
-                        <p class="project-desc">Built a hybrid movie recommendation engine using Hadoop MapReduce and Python (mrjob) that combines content-based filtering (TF-IDF genre similarity) and collaborative filtering (user co-occurrence patterns) on the MovieLens 100K dataset. Implemented three parallel MapReduce pipelines to generate personalized recommendations for 671 users across 9,125 movies. Developed an interactive cinema-themed web demo with genre filtering and real-time method comparison.</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">mrjbob</span>
-                            <span class="tag">Hadoop MapReduce</span>
-                            <span class="tag">YARN</span>
-                            <span class="tag">HDFS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://hpk369.github.io/CineMatch/" class="project-link">Live Demo</a>
-                            <a href="https://github.com/hpk369/CineMatch" class="project-link">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="images/blockchain_supply_chain.gif" alt="Project 1">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Blockchain-based Supply Chain Tracker Web Application</h3>
-                        <p class="project-desc">A lightweight Blockchain-powered Supply Chain Tracker Web App built using Python and Flask. Tracks batch ownership, transfers, concerns, and maintains an immutable append-only ledger with full auditability and role-based access control.</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Flask + Flask Login</span>
-                            <span class="tag">Docker</span>
-                            <span class="tag">HTML/CSS</span>
-                            <span class="tag">JS (Jinja templates)</span>
-                            <span class="tag">Python unittest</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://youtu.be/tbFtQCLHiVI" class="project-link">View Demo</a>
-                            <a href="https://github.com/hpk369/supply_chain_blockchain" class="project-link">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-                
-
-                <div class="project-card fade-in">
-                    <div class="project-image">
-                        <img src="images/pyredis.webp" alt="Project 3">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">PyRedis-Lightweight In-Memory Key-Value Store</h3>
-                        <p class="project-desc">PyRedis is a lightweight, persistent key-value store written in Python, designed to simulate Redis-like functionality for learning, local development, or prototyping purposes.</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Flask</span>
-                            <span class="tag">Docker</span>
-                            <span class="tag">HTML/CSS</span>
-                            <span class="tag">argparse</span>
-                            <span class="tag">requests</span>
-                        </div>
-                        <div class="project-links">
-                            <!-- <a href="video_demos/supply_chain_blk_demo.mov" class="project-link">View Demo</a> -->
-                            <a href="https://github.com/hpk369/pyredis" class="project-link">Source Code</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+      </a>
+      <a class="tile tile--narrow" href="projects/cinematch.html" data-spotlight>
+        <div class="tile__art media" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="assets/media/art/cinematch.png" data-loop><source src="assets/media/art/cinematch.mp4" type="video/mp4"></video></div>
+        <div class="tile__top"><span class="label">04 · Project</span><span class="status status--static">Static</span></div>
+        <div class="tile__body">
+          <h3>CineMatch</h3>
+          <p>Hadoop MapReduce recommender in mrjob that multiplies TF-IDF genre similarity by item co-occurrence scores.</p>
+          <span class="stack">Hadoop MapReduce · Python (mrjob) · MovieLens 100K</span>
         </div>
-    </section>
+      </a>
+    </div>
+  </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="gradient-text-subtle glow-subtle">Technical Skills</h2>
-            <p class="large-text">Technologies and tools I use to deliver reliable application support and solutions.</p>
-            <div class="skills-container">
-                <div class="skills-category">
-                    <h3>Application Support & Monitoring</h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Incident Management</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Problem Management</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Change Management</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>SLA Monitoring</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Root Cause Analysis</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Production Support</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>DataDog</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Salesforce</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Stripe</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>RevenueCat</span>
-                        </div>
-                    </div>
-                </div>
+  <section class="wrap section about" id="about">
+    <div class="about__lead">
+      <p class="label">About</p>
+      <p>I keep enterprise AI platforms working, <span class="dim">from the first ticket to the fix. I reproduce bugs with SQL and Python, trace API errors in Datadog, and hand engineering a test case they can act on.</span></p>
+    </div>
+    <div class="roles">
+      <div class="card" data-spotlight><strong>Boldr</strong><span>Enterprise support · Anthropic Claude</span></div>
+      <div class="card" data-spotlight><strong>Accenture</strong><span>Platform support · OpenAI, financial services</span></div>
+      <div class="card" data-spotlight><strong>Apple</strong><span>Technical support</span></div>
+    </div>
+  </section>
 
-                <div class="skills-category">
-                    <h3>Operating Systems & Scripting</h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Windows Server</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Linux</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>CMD Commands</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>PowerShell</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Bash</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Python</span>
-                        </div>
-                    </div>
-                </div>
+  <section class="wrap section" id="notes">
+    <div class="section__head"><h2>Field notes</h2><a class="more" href="notes.html">All field notes <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="notes">
+      <a class="note" href="notes.html#upcoming" data-spotlight><strong>The customer side of RAG</strong><span>Coming Tue, Dec 8, 2026</span></a>
+      <a class="note" href="notes.html#upcoming" data-spotlight><strong>The customer side of MCP</strong><span>Coming Tue, Dec 15, 2026</span></a>
+      <a class="note" href="notes.html#upcoming" data-spotlight><strong>The customer side of SSO for AI tools</strong><span>Coming Tue, Dec 22, 2026</span></a>
+    </div>
+  </section>
 
-                <div class="skills-category">
-                    <h3>Database Technologies</h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>SQL</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>MySQL</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>PostgreSQL</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Microsoft SQL Server</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Oracle</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>MongoDB</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-category">
-                    <h3>Programming Languages</h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Python</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>C++</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-category">
-                    <h3>Web Technologies</h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>HTML</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>CSS</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>React</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Django</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-category">
-                    <h3>Tools & Platforms</h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>JIRA</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Git</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Docker</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>ServiceNow</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Microsoft Office Suite</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Visual Studio Code</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skills-category">
-                    <h3>Methodologies</h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>ITIL</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Agile/SDLC</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Change Management</span>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">▹</div>
-                            <span>Incident Response</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="education">
-        <div class="container">
-            <h2 class="gradient-text-subtle glow-subtle">My Education</h2>
-            <p class="large-text">Knowledge foundations that power my technical expertise and creative problem-solving approach.</p>
-            <div class="timeline">
-                <div class="timeline-item fade-in">
-                    <div class="timeline-date">May 2022 - Oct 2023</div>
-                    <h3 class="timeline-role">Master's in Applied Computing</h3>
-                    <div class="timeline-company">University of Windsor</div>
-                    <p class="timeline-desc">Completed a comprehensive Master's in Applied Computing, focusing on advanced algorithms, data science, and software engineering principles. The program blended theoretical computer science with practical applications, enhancing my ability to develop innovative technical solutions. Coursework included machine learning, distributed systems, and advanced database architecture, culminating in a capstone project that addressed real-world computing challenges.</p>
-                </div>
-
-                <div class="timeline-item fade-in">
-                    <div class="timeline-date">Aug 2017 - May 2021</div>
-                    <h3 class="timeline-role">Bachelor's in Computer Science and Engineering</h3>
-                    <div class="timeline-company">Parul University</div>
-                    <p class="timeline-desc">Earned a Bachelor's degree in Computer Science and Engineering with a solid foundation in programming fundamentals, data structures, and systems design. The curriculum balanced theoretical principles with hands-on technical implementation across various domains including software development, computer architecture, and networking. Participated in collaborative projects that strengthened my problem-solving abilities and established the technical groundwork for my professional development.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="gradient-text-subtle glow-subtle">Get In Touch</h2>
-            <div class="grid">
-                <div class="contact-content">
-                    <p class="large-text">Interested in working together? Feel free to reach out!</p>
-                    <p>I'm currently open to freelance projects, full-time positions, and collaborative opportunities. Whether you have a question or just want to say hi, I'll get back to you as soon as possible.</p>
-                    <a href="mailto:keshruwalaharsh@gmail.com" class="btn btn-primary">Say Hello</a>
-                </div>
-                <div class="contact-info">
-                    <div class="contact-links">
-                        <div class="contact-item">
-                            <div class="contact-icon">✉️</div>
-                            <div class="contact-text">keshruwalaharsh@gmail.com</div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon">📞</div>
-                            <div class="contact-text">+1 (647) 863-9356</div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon">📍</div>
-                            <div class="contact-text">Ontario, Canada</div>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://github.com/hpk369" class="social-link"><img src="images/gitHub.png" class="social-image"></a>
-                        <a href="http://www.linkedin.com/in/hpk369" class="social-link"><img src="images/linkedIn.webp" class="social-image"></a>
-                        <!-- <a href="#" class="social-link">TW</a>
-                        <a href="#" class="social-link">IG</a> -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-links">
-                <a href="#about">About</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#education">Education</a>
-                <a href="#contact">Contact</a>
-                <a href="docs/resume.pdf" target="_blank">Resume</a>
-            </div>
-            <!-- <p class="small-text">© 2025 Your Name. All rights reserved.</p> -->
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-
-    <!-- Cloudflare Web Analytics -->
-    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "711f005cdd6645fba4978e7ed1f749de"}'></script><!-- End Cloudflare Web Analytics -->
+  <section class="wrap contact" id="contact">
+    <h2>Hiring for support<br>or customer engineering?</h2>
+    <a class="btn btn--solid" href="mailto:keshruwalaharsh@gmail.com">keshruwalaharsh@gmail.com</a>
+    <div class="contact__links"><a href="https://www.linkedin.com/in/hpk369">LinkedIn</a><a href="https://github.com/hpk369">GitHub</a><a href="docs/resume.pdf">Résumé</a></div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <span>Harsh Keshruwala · Windsor, Ontario</span>
+  <span>Orb and dither background ported from React Bits · <a href="THIRD_PARTY_NOTICES.md">notices</a></span>
+</footer>
+<script src="assets/js/dither.js" defer></script>
+<script src="assets/js/orb.js" defer></script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
