@@ -19,19 +19,20 @@
     <div class="bar__links">
       <a href="../index.html#work">Work</a>
       <a href="../index.html#about">About</a>
-      <a href="../notes.html" aria-current="page">Field notes</a>
+      <a href="../index.html#notes">Blogs</a>
       <a href="../index.html#contact">Contact</a>
     </div>
     <a class="btn btn--solid btn--small bar__cta" href="../docs/resume.pdf">Résumé</a>
   </nav>
 </header>
 <main id="main" class="wrap article">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../notes.html">← Field notes</a><span aria-hidden="true">/</span><a href="../projects/banking-transaction-platform.html">Banking Transaction Platform</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../blogs.html">← All blogs</a><span aria-hidden="true">/</span><a href="../projects/banking-transaction-platform.html">Banking Transaction Platform</a></nav>
   <header class="article__head">
     <p class="label">How it works · Draft · 2 min read</p>
     <h1>How the Banking Transaction Platform works</h1>
     <p class="article__lead">One set of fraud rules run three ways (a file, Kafka, and Spark Structured Streaming), plus a dashboard that falls back to an in-browser simulator when there&#x27;s no backend.</p>
     <ul class="tags"><li>Kafka</li><li>PySpark</li><li>Structured Streaming</li><li>FastAPI</li><li>WebSocket</li></ul>
+    <div class="tool-uses"><p class="label">How each tool is used</p><ul><li><strong>Kafka</strong><span>Carries transactions in and fraud alerts out as two message streams.</span></li><li><strong>PySpark</strong><span>Runs the fraud rules across a cluster instead of on one machine.</span></li><li><strong>Structured Streaming</strong><span>Lets the Spark job check transactions as they arrive and pick up where it left off after a crash.</span></li><li><strong>FastAPI</strong><span>Runs the small server that replays transactions for the dashboard.</span></li><li><strong>WebSocket</strong><span>Pushes each batch of transactions and alerts to the browser the moment it&#x27;s ready.</span></li></ul></div>
     <p class="article__draft">Draft. Not published yet; the wording will change.</p>
   </header>
   <div class="article__art media" role="img" aria-label="Long-exposure light trails sweeping over a dark horizon, one orange trail breaking away"><video autoplay muted loop playsinline preload="metadata" poster="../assets/media/art/banking-transaction-platform.png" data-loop><source src="../assets/media/art/banking-transaction-platform.mp4" type="video/mp4"></video></div>
@@ -57,7 +58,7 @@
   <div class="article__links"><a class="btn btn--demo" href="https://hpk369.github.io/bank-platform/" target="_blank" rel="noopener">Open the demo <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn" href="../projects/banking-transaction-platform.html">Back to the project</a><a class="btn" href="https://github.com/hpk369/bank-platform/tree/Kafka-and-Spark-upgrade" target="_blank" rel="noopener"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Source on GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
 </main>
 <footer class="wrap foot">
-  <span>Harsh Keshruwala · Windsor, Ontario</span>
+  <span>Harsh Keshruwala · Brampton, Ontario</span>
   <span>Orb and dither background ported from React Bits · <a href="../THIRD_PARTY_NOTICES.md">notices</a></span>
 </footer>
 <script src="../assets/js/dither.js" defer></script>

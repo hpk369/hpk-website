@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The customer side of RAG · Harsh Keshruwala</title>
+<meta name="description" content="What a customer actually needs from retrieval-augmented generation: answers that cite their own documents, and an honest &quot;I don&#x27;t know&quot;.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230A0A0A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2716%27 fill=%27%23F2F2F2%27 text-anchor=%27middle%27%3Ehk%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" data-bg aria-hidden="true"></div>
+<header class="wrap bar">
+  <nav class="bar__inner" aria-label="Main">
+    <a class="bar__mark" href="../index.html#top" aria-label="Harsh Keshruwala, home">hk.</a>
+    <div class="bar__links">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#notes">Blogs</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+    <a class="btn btn--solid btn--small bar__cta" href="../docs/resume.pdf">Résumé</a>
+  </nav>
+</header>
+<main id="main" class="wrap article">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../blogs.html">← All blogs</a></nav>
+  <header class="article__head">
+    <p class="label">Blog · Dec 8, 2026 · 4 min read</p>
+    <h1>The customer side of RAG</h1>
+    <p class="article__lead">What a customer actually needs from retrieval-augmented generation: answers that cite their own documents, and an honest &quot;I don&#x27;t know&quot;.</p>
+    <ul class="tags"><li>RAG</li></ul>
+    
+    
+  </header>
+  
+  <div class="prose">
+<h2 id="rag-in-one-paragraph-for-the-person-buying-it">RAG in one paragraph, for the person buying it</h2>
+<p>A language model only knows what it was trained on. It has never seen your policies, your product manuals or last quarter's pricing sheet. Retrieval-augmented generation (RAG) fixes that by looking things up first. When someone asks a question, the system searches your documents for the passages that match it, hands those passages to the model, and asks the model to answer from them. Done well, every answer points back to the page it came from. Nobody retrains the model: you add or change a document, and the next answer uses it.</p>
+<p>That is the pitch. Here is what it looks like once a real customer switches it on.</p>
+<h2 id="where-it-breaks-in-customer-environments">Where it breaks in customer environments</h2>
+<p>The model is rarely the problem. Nearly every complaint I would expect traces back to the documents or to the search step.</p>
+<p><strong>1. It finds the wrong passage, then answers confidently from it.</strong> Search returns something that <em>sounds</em> related: last year's policy instead of this year's, the Canadian version instead of the US one. The model does exactly what it was told and answers from that passage. To the user it looks like the AI made something up. In fact the retrieval handed it the wrong page.</p>
+<p><strong>2. The answer isn't in the documents, and it answers anyway.</strong> Someone asks about a product the knowledge base doesn't cover. If the system has no rule for "nothing relevant came back", the model fills the gap from its general knowledge. That is the worst outcome for a customer, because the answer <em>looks</em> grounded and isn't.</p>
+<p><strong>3. The documents themselves are the problem.</strong> Scanned PDFs with no text layer. Tables that come out as a jumble of numbers. Three drafts of the same policy, all still in the folder. A permissions model where the AI can read files that some of its users can't. None of this is a model problem, and none of it is fixed by a better model.</p>
+<h2 id="what-the-customer-engineer-actually-does">What the customer engineer actually does</h2>
+<p><strong>Discovery questions, before anything is switched on:</strong></p>
+<ul><li>Which documents should it answer from, who owns them, and how often do they change?</li><li>What should it say when the answer isn't there? (Get this in writing. It decides how the system is tuned.)</li><li>Can every user see every document, or does access depend on who is asking?</li><li>What are ten real questions your team gets every week, and what's the right answer to each?</li></ul>
+<p>That last question becomes the evaluation set: a short list of real questions with known answers, re-run every time a document or setting changes.</p>
+<p><strong>The rollout checklist:</strong></p>
+<ul><li>Clean the source: one current version of each document, text that can actually be extracted, tables checked by hand.</li><li>Every answer shows its sources, as links a user can click.</li><li>A clear refusal when search finds nothing good enough, instead of a guess.</li><li>Access rules applied at search time, so a user only ever retrieves what they're allowed to open.</li><li>The evaluation set runs before launch and after every change.</li></ul>
+<p><strong>The debugging path, when a customer says "it gave a wrong answer":</strong></p>
+<ol><li>Get the exact question, the time and the user.</li><li>Look at what search returned for that question, <em>before</em> the model saw it.</li><li>If the right passage wasn't there, it's a retrieval problem: the document is missing, out of date, badly split or worded differently from the question.</li><li>If the right passage was there and the answer still went wrong, it's a generation problem: the instructions, the model, or too many passages crowding out the right one.</li><li>Add the question to the evaluation set so it can't quietly come back.</li></ol>
+<p>Step 2 is the one that saves the most time. Most "the AI is wrong" tickets are settled the moment you see what search actually handed the model.</p>
+<p><strong>When to escalate to engineering:</strong> the right passage is retrieved and the model still contradicts it, the same question gives different answers run to run, a user sees content they shouldn't have access to, or latency climbs as the document set grows. The access case is a security incident, not a quality issue, and goes up immediately.</p>
+<h2 id="what-it-means-for-the-customer">What it means for the customer</h2>
+<ul><li><strong>Cost:</strong> every question now pays for a search and for a longer prompt, because the retrieved passages go in with it. Sending fewer, better passages saves money and usually improves the answer.</li><li><strong>Latency:</strong> the search step adds time before the model starts writing. Most users accept that if they can see the sources.</li><li><strong>Security and compliance:</strong> the AI can only be as careful as the permissions on the documents. If access isn't checked at search time, RAG becomes a very fast way to find files someone shouldn't see.</li><li><strong>Workflow:</strong> someone has to own the documents. A RAG system is a content project with a model attached. The team that keeps the knowledge base current matters more than the team that picked the model.</li></ul>
+<h2 id="where-this-shows-up-in-my-own-work">Where this shows up in my own work</h2>
+<p>My <a href="kpi-variance-explainer.html">KPI Variance Explainer</a> uses RAG for one narrow job: looking up the bank's glossary, so the agent's definition of "revenue" matches the SQL and the Power BI report. It never retrieves numbers. Those come from governed functions, because a passage of text is the wrong place to get a figure someone will act on. Keeping RAG to the work it is good at, finding the right words, is most of what makes it trustworthy.</p>
+  </div>
+  <div class="article__links"><a class="btn" href="../blogs.html">All blogs</a></div>
+</main>
+<footer class="wrap foot">
+  <span>Harsh Keshruwala · Brampton, Ontario</span>
+  <span>Orb and dither background ported from React Bits · <a href="../THIRD_PARTY_NOTICES.md">notices</a></span>
+</footer>
+<script src="../assets/js/dither.js" defer></script>
+<script src="../assets/js/orb.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

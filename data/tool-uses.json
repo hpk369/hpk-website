@@ -1,0 +1,31 @@
+{
+  "kpi-variance-explainer": {
+    "Databricks": "Runs the daily job that turns raw data into clean gold tables, and hosts the SQL functions the agent calls.",
+    "LangGraph": "Runs the agent: it reads the question, picks which SQL function to call, and writes the answer.",
+    "Unity Catalog": "Holds the six governed SQL functions, so every number comes from approved code with permissions on it.",
+    "RAG": "Looks up the bank's glossary so the agent uses the same definition of \"revenue\" as the reports do.",
+    "MLflow": "Scores the agent on 15 test questions with known answers, so a change that breaks it shows up.",
+    "Power BI": "Shows the same gold tables as a dashboard, using the same definitions as the agent."
+  },
+  "northlake-deal-pricing-agent": {
+    "Copilot Studio": "Hosts the chat agent that reads a plain-English loan request and pulls out the deal terms.",
+    "Power Automate": "Does all the pricing maths and sends below-hurdle deals to a human for approval.",
+    "Dataverse": "Stores an audit row for every request: the figures, the policy clause and the final decision.",
+    "Python": "Holds a copy of the pricing logic, so the maths can be checked outside Power Automate.",
+    "pytest": "Tests that Python copy on every change, in CI on GitHub Actions."
+  },
+  "banking-transaction-platform": {
+    "Kafka": "Carries transactions in and fraud alerts out as two message streams.",
+    "PySpark": "Runs the fraud rules across a cluster instead of on one machine.",
+    "Structured Streaming": "Lets the Spark job check transactions as they arrive and pick up where it left off after a crash.",
+    "FastAPI": "Runs the small server that replays transactions for the dashboard.",
+    "WebSocket": "Pushes each batch of transactions and alerts to the browser the moment it's ready."
+  },
+  "cinematch": {
+    "Hadoop": "Runs the jobs and stores the ratings data across a cluster (HDFS and YARN).",
+    "MapReduce": "Splits each scoring step into group-and-count jobs that can run in parallel.",
+    "mrjob": "Lets the MapReduce jobs be written in plain Python and run on Hadoop or a laptop.",
+    "TF-IDF": "Gives rare genres more weight, so liking Film-Noir says more about taste than liking Drama.",
+    "Python": "Is the language of all four jobs and of the script that turns their output into the demo's JSON."
+  }
+}

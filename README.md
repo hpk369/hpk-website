@@ -18,7 +18,8 @@ python3 -m http.server 8080   # then open http://localhost:8080
 ## Change content
 
 - Project text: `data/projects.json`
-- Field notes and "How it works" write-ups: `content/notes/*.md`
+- Blog posts and "How it works" write-ups: `content/notes/*.md`
+- One plain line per tool, shown at the top of each project post: `data/tool-uses.json`
 
 After editing either, rebuild the pages:
 
@@ -34,7 +35,7 @@ Draft, and `published` builds a normal page.
 | Path | What it holds |
 |---|---|
 | `assets/` | CSS, JS (dither, orb, site), fonts, project film loops and post images |
-| `projects/`, `articles/` | Built pages (don't edit by hand; run `build.py`) |
+| `projects/`, `articles/`, `blogs.html` | Built pages (don't edit by hand; run `build.py`). `notes.html` only redirects to `blogs.html` |
 | `tools/` | The film-art generator `build.py` uses for project art and alt text |
 | `docs/resume.pdf` | Résumé linked from the top bar |
 | `images/` | Media from the previous design, kept so old links still work |

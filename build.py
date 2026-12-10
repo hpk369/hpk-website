@@ -5,7 +5,8 @@ so the site works from any static host:
 
     index.html                 home page
     projects/<slug>.html       one page per project
-    notes.html                 Field notes: project write-ups, posts, what's coming
+    blogs.html                 Blogs: every post, project write-ups, what's coming
+    notes.html                 old address of the Blogs page; sends visitors to blogs.html
     articles/<slug>.html       one page per write-up or published post
 
 Run again after editing anything in data/ or content/:  python3 build.py
@@ -37,6 +38,8 @@ ROOT = Path(__file__).parent
 PROJECTS = json.loads((ROOT / "data" / "projects.json").read_text())
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
 NOTES_DIR = ROOT / "content" / "notes"
+# One plain line per tool, shown at the top of a post for the tags it lists.
+TOOL_USES = json.loads((ROOT / "data" / "tool-uses.json").read_text())
 ART_DIR = ROOT / "assets" / "media" / "art"
 
 # Demo status is the only colour on the site: live (green), simulated (amber), static (grey).
@@ -72,16 +75,17 @@ def head(title: str, description: str, prefix: str) -> str:
 """
 
 
-def bar(prefix: str, current: str = "") -> str:
-    home = f"{prefix}index.html" if prefix else ""
-    notes_attr = ' aria-current="page"' if current == "notes" else ""
+def bar(prefix: str, on_home: bool = False) -> str:
+    """The top menu. Off the home page every link goes back to a section of index.html,
+    so the menu works from any page."""
+    home = "" if on_home else f"{prefix}index.html"
     return f"""<header class="wrap bar">
   <nav class="bar__inner" aria-label="Main">
     <a class="bar__mark" href="{home}#top" aria-label="Harsh Keshruwala, home">hk.</a>
     <div class="bar__links">
       <a href="{home}#work">Work</a>
       <a href="{home}#about">About</a>
-      <a href="{prefix}notes.html"{notes_attr}>Field notes</a>
+      <a href="{home}#notes">Blogs</a>
       <a href="{home}#contact">Contact</a>
     </div>
     <a class="btn btn--solid btn--small bar__cta" href="{prefix}docs/resume.pdf">Résumé</a>
@@ -92,7 +96,7 @@ def bar(prefix: str, current: str = "") -> str:
 
 def foot(prefix: str) -> str:
     return f"""<footer class="wrap foot">
-  <span>Harsh Keshruwala · Windsor, Ontario</span>
+  <span>Harsh Keshruwala · Brampton, Ontario</span>
   <span>Orb and dither background ported from React Bits · <a href="{prefix}THIRD_PARTY_NOTICES.md">notices</a></span>
 </footer>
 <script src="{prefix}assets/js/dither.js" defer></script>
@@ -349,13 +353,16 @@ def notes_teaser() -> str:
     upcoming = sorted((n for n in posts if n["status"] == "planned" and n["date"]), key=lambda n: n["date"])
     cards = []
     for n in (published + upcoming)[:3]:
-        href = f"articles/{n['slug']}.html" if has_page(n) else "notes.html#upcoming"
+        if has_page(n):
+            href = f'href="articles/{n["slug"]}.html"'
+        else:
+            href = 'href="blogs.html#upcoming" target="_blank" rel="noopener"'
         cards.append(
-            f'      <a class="note" href="{href}" data-spotlight><strong>{escape(n["title"])}</strong>'
+            f'      <a class="note" {href} data-spotlight><strong>{escape(n["title"])}</strong>'
             f'<span>{escape(note_meta(n))}</span></a>\n'
         )
     return f"""  <section class="wrap section" id="notes">
-    <div class="section__head"><h2>Field notes</h2><a class="more" href="notes.html">All field notes {ARROW}</a></div>
+    <div class="section__head"><h2>Blogs</h2><a class="btn btn--small" href="blogs.html" target="_blank" rel="noopener">View full list {OUT}</a></div>
     <div class="notes">
 {''.join(cards)}    </div>
   </section>
@@ -368,7 +375,7 @@ def home() -> str:
         "Harsh Keshruwala · Support & Customer Engineer",
         "Support and customer engineer for teams running AI and data platforms. Working demos you can try in under a minute.",
         "",
-    ) + bar("") + f"""<main id="main">
+    ) + bar("", on_home=True) + f"""<main id="main">
   <section class="wrap hero" id="top">
     <div class="hero__text">
       <span class="open">Open to support &amp; customer engineer roles · Canada · remote</span>
@@ -397,9 +404,11 @@ def home() -> str:
       <p>I keep enterprise AI platforms working, <span class="dim">from the first ticket to the fix. I reproduce bugs with SQL and Python, trace API errors in Datadog, and hand engineering a test case they can act on.</span></p>
     </div>
     <div class="roles">
-      <div class="card" data-spotlight><strong>Boldr</strong><span>Enterprise support · Anthropic Claude</span></div>
+      <div class="card" data-spotlight><div class="card__top"><strong>Boldr</strong><span class="status status--live">Current</span></div><span>Enterprise support · Anthropic Claude</span></div>
       <div class="card" data-spotlight><strong>Accenture</strong><span>Platform support · OpenAI, financial services</span></div>
       <div class="card" data-spotlight><strong>Apple</strong><span>Technical support</span></div>
+      <div class="card" data-spotlight><strong>Chalo! FreshCo</strong><span>Grocery clerk, part-time · Calgary</span></div>
+      <div class="card" data-spotlight><strong>Walmart</strong><span>General merchandise associate · Amherstburg</span></div>
     </div>
   </section>
 
@@ -478,7 +487,7 @@ def project_page(p: dict, n: int) -> str:
 """ + foot("../")
 
 
-# ---------------------------------------------------------------- Field notes
+# ---------------------------------------------------------------- Blogs
 def note_card(n: dict) -> str:
     thumb = art(n["project"], "", cls="entry__art") if n["kind"] == "project" else ""
     tags = "".join(f"<li>{escape(t)}</li>" for t in n["tags"][:4])
@@ -501,7 +510,7 @@ def notes_page() -> str:
     latest_html = ""
     if latest:
         latest_html = f"""  <section class="section" id="latest">
-    <div class="section__head"><h2>Latest</h2><p class="label" style="margin:0">{len(latest)} posts</p></div>
+    <div class="section__head"><h2>Latest</h2><p class="label" style="margin:0">{len(latest)} post{"" if len(latest) == 1 else "s"}</p></div>
     <div class="entries">
 {''.join(note_card(n) for n in latest)}    </div>
   </section>
@@ -519,13 +528,16 @@ def notes_page() -> str:
 """ if upcoming else ""
 
     return head(
-        "Field notes · Harsh Keshruwala",
+        "Blogs · Harsh Keshruwala",
         "How AI and data platforms look from the customer's side, and how each project on this site is built.",
         "",
-    ) + bar("", current="notes") + f"""<main id="main" class="wrap notes-page">
+    ) + f"""<header class="wrap blogs-top">
+  <a class="btn btn--small" href="index.html">← Back to portfolio</a>
+</header>
+<main id="main" class="wrap notes-page">
   <header class="page-head">
-    <p class="label">Field notes</p>
-    <h1>Field notes</h1>
+    <p class="label">Blogs</p>
+    <h1>Blogs</h1>
     <p>How AI and data platforms look from the customer's side, written by someone who answers the tickets. Plus how each project on this site is built.</p>
   </header>
 {latest_html}  <section class="section" id="projects">
@@ -539,8 +551,8 @@ def notes_page() -> str:
 
 def article_page(n: dict) -> str:
     p = BY_SLUG.get(n["project"]) if n["kind"] == "project" else None
-    kind_label = "How it works" if p else "Field note"
-    crumbs = '<a href="../notes.html">← Field notes</a>'
+    kind_label = "How it works" if p else "Blog"
+    crumbs = '<a href="../blogs.html">← All blogs</a>'
     if p:
         crumbs += f'<span aria-hidden="true">/</span><a href="../projects/{p["slug"]}.html">{escape(p["title"])}</a>'
     if n["status"] == "planned":
@@ -551,6 +563,14 @@ def article_page(n: dict) -> str:
     else:
         body = markdown(n["body"])
     tags = "".join(f"<li>{escape(t)}</li>" for t in n["tags"])
+    uses = TOOL_USES.get(n["slug"], {}) if p else {}
+    tool_rows = "".join(
+        f"<li><strong>{escape(t)}</strong><span>{escape(uses[t])}</span></li>" for t in n["tags"] if t in uses
+    )
+    tools_html = (
+        f'<div class="tool-uses"><p class="label">How each tool is used</p><ul>{tool_rows}</ul></div>'
+        if tool_rows else ""
+    )
     cover = art(p["slug"], "../", cls="article__art", describe=True) if p else ""
     if p:
         links = p["links"]
@@ -560,15 +580,16 @@ def article_page(n: dict) -> str:
             + (f'<a class="btn" href="{escape(links["source"])}" target="_blank" rel="noopener">{GH} Source on GitHub {OUT}</a>' if links.get("source") else "")
         )
     else:
-        actions = '<a class="btn" href="../notes.html">All field notes</a>'
+        actions = '<a class="btn" href="../blogs.html">All blogs</a>'
     draft = '<p class="article__draft">Draft. Not published yet; the wording will change.</p>' if n["status"] == "draft" else ""
-    return head(f"{n['title']} · Harsh Keshruwala", n["summary"], "../") + bar("../", current="notes") + f"""<main id="main" class="wrap article">
+    return head(f"{n['title']} · Harsh Keshruwala", n["summary"], "../") + bar("../") + f"""<main id="main" class="wrap article">
   <nav class="crumbs" aria-label="Breadcrumb">{crumbs}</nav>
   <header class="article__head">
     <p class="label">{kind_label} · {escape(note_meta(n))}</p>
     <h1>{escape(n['title'])}</h1>
     <p class="article__lead">{escape(n['summary'])}</p>
     {f'<ul class="tags">{tags}</ul>' if tags else ''}
+    {tools_html}
     {draft}
   </header>
   {cover}
@@ -580,20 +601,41 @@ def article_page(n: dict) -> str:
 """ + foot("../")
 
 
+# The Blogs page used to be notes.html; old links land here and move on.
+REDIRECT = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blogs · Harsh Keshruwala</title>
+<meta http-equiv="refresh" content="0; url=blogs.html">
+<link rel="canonical" href="blogs.html">
+<script>location.replace("blogs.html" + location.hash)</script>
+</head>
+<body><p>The Blogs page has moved to <a href="blogs.html">blogs.html</a>.</p></body>
+</html>
+"""
+
+
 # ---------------------------------------------------------------- write it all
 def main() -> None:
     ensure_art()
     (ROOT / "index.html").write_text(home())
-    (ROOT / "notes.html").write_text(notes_page())
+    (ROOT / "blogs.html").write_text(notes_page())
+    (ROOT / "notes.html").write_text(REDIRECT)
     for i, p in enumerate(PROJECTS):
         (ROOT / "projects" / f"{p['slug']}.html").write_text(project_page(p, i + 1))
     pages = [n for n in NOTES if has_page(n)]
+    for n in pages:
+        if n["kind"] == "project" and n["status"] != "planned":
+            missing = [t for t in n["tags"] if t not in TOOL_USES.get(n["slug"], {})]
+            if missing:
+                print(f"{n['slug']}: no 'how it's used' line for {', '.join(missing)} in data/tool-uses.json")
     (ROOT / "articles").mkdir(exist_ok=True)
     for n in pages:
         (ROOT / "articles" / f"{n['slug']}.html").write_text(article_page(n))
     counts = {s: sum(1 for n in NOTES if n["status"] == s) for s in NOTE_STATUSES}
     print(
-        f"Built index.html, notes.html, {len(PROJECTS)} project pages and {len(pages)} article pages "
+        f"Built index.html, blogs.html, {len(PROJECTS)} project pages and {len(pages)} article pages "
         f"({counts['published']} published, {counts['draft']} draft, {counts['planned']} planned)."
     )
 

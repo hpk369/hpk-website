@@ -19,19 +19,20 @@
     <div class="bar__links">
       <a href="../index.html#work">Work</a>
       <a href="../index.html#about">About</a>
-      <a href="../notes.html" aria-current="page">Field notes</a>
+      <a href="../index.html#notes">Blogs</a>
       <a href="../index.html#contact">Contact</a>
     </div>
     <a class="btn btn--solid btn--small bar__cta" href="../docs/resume.pdf">Résumé</a>
   </nav>
 </header>
 <main id="main" class="wrap article">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../notes.html">← Field notes</a><span aria-hidden="true">/</span><a href="../projects/cinematch.html">CineMatch</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../blogs.html">← All blogs</a><span aria-hidden="true">/</span><a href="../projects/cinematch.html">CineMatch</a></nav>
   <header class="article__head">
     <p class="label">How it works · Draft · 2 min read</p>
     <h1>How CineMatch works</h1>
     <p class="article__lead">Four mrjob MapReduce jobs that score movies by genre similarity and by what similar viewers watched, then multiply the two scores into a hybrid.</p>
     <ul class="tags"><li>Hadoop</li><li>MapReduce</li><li>mrjob</li><li>TF-IDF</li><li>Python</li></ul>
+    <div class="tool-uses"><p class="label">How each tool is used</p><ul><li><strong>Hadoop</strong><span>Runs the jobs and stores the ratings data across a cluster (HDFS and YARN).</span></li><li><strong>MapReduce</strong><span>Splits each scoring step into group-and-count jobs that can run in parallel.</span></li><li><strong>mrjob</strong><span>Lets the MapReduce jobs be written in plain Python and run on Hadoop or a laptop.</span></li><li><strong>TF-IDF</strong><span>Gives rare genres more weight, so liking Film-Noir says more about taste than liking Drama.</span></li><li><strong>Python</strong><span>Is the language of all four jobs and of the script that turns their output into the demo&#x27;s JSON.</span></li></ul></div>
     <p class="article__draft">Draft. Not published yet; the wording will change.</p>
   </header>
   <div class="article__art media" role="img" aria-label="A lone figure on a dune at night, watching a giant glowing screen"><video autoplay muted loop playsinline preload="metadata" poster="../assets/media/art/cinematch.png" data-loop><source src="../assets/media/art/cinematch.mp4" type="video/mp4"></video></div>
@@ -55,7 +56,7 @@
   <div class="article__links"><a class="btn btn--demo" href="https://hpk369.github.io/CineMatch/" target="_blank" rel="noopener">Open the demo <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn" href="../projects/cinematch.html">Back to the project</a><a class="btn" href="https://github.com/hpk369/CineMatch" target="_blank" rel="noopener"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Source on GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
 </main>
 <footer class="wrap foot">
-  <span>Harsh Keshruwala · Windsor, Ontario</span>
+  <span>Harsh Keshruwala · Brampton, Ontario</span>
   <span>Orb and dither background ported from React Bits · <a href="../THIRD_PARTY_NOTICES.md">notices</a></span>
 </footer>
 <script src="../assets/js/dither.js" defer></script>
